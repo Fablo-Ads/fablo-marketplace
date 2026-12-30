@@ -95,7 +95,7 @@ smithery.ai/new → Server ID `fablo` → URL `https://fabloads.com/mcp` → Ski
 
 ## 7. mcp.so
 
-mcp.so/submit?type=remote-server → name Fablo, URL `https://fabloads.com/mcp`, repo link. Only paid tiers ($39–69) were visible: needs Yaron's OK.
+mcp.so/submit?type=remote-server → name Fablo, URL `https://fabloads.com/mcp`, repo link. SKIPPED (Yaron, 2026-12-30): only paid tiers ($39–69); no signup, no payment.
 
 ## 8. MCP Market
 

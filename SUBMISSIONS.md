@@ -12,7 +12,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 6 | Cursor marketplace | cursor.com/marketplace/publish | repo link | Yaron's Cursor | blocked: cursor.com not signed in in Chrome | 2026-12-30 | |
 | 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | auto-synced from the official MCP Registry | live (auto-listed, unclaimed). Next: sign in to Glama and claim it (claim checks fabloads.com) to edit the listing and see health checks | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
 | 8 | Smithery | smithery.ai/new | https://fabloads.com/mcp (scanner reads /.well-known/mcp/server-card.json, live) | Yaron's Smithery | blocked: smithery.ai not signed in | 2026-12-30 | |
-| 9 | mcp.so (remote server) | mcp.so/submit?type=remote-server | https://fabloads.com/mcp | Yaron's mcp.so | blocked: not signed in; only a paid listing ($39-$69) was visible, needs Yaron's OK to pay | 2026-12-30 | |
+| 9 | mcp.so (remote server) | mcp.so/submit?type=remote-server | https://fabloads.com/mcp | Yaron's mcp.so | skipped: Yaron decided not to pay ($39-$69 listing only); no signup, no payment | 2026-12-30 | |
 | 10 | PulseMCP | pulsemcp.com/submit | — | — | blocked: submissions paused (checked Dec 2026); it imports from the official MCP Registry when it reopens | 2026-12-30 | |
 | 11 | MCP Market | mcpmarket.com/submit | repo URL | | blocked: Vercel bot checkpoint (429) for scripts; the Chrome bridge detaches on the page — needs a human click | 2026-12-30 | |
 | 12 | mcpservers.org | mcpservers.org/submit | name Fablo, Marketing, remote https://fabloads.com/mcp (OAuth), docs fabloads.com/how-to-connect/, free plan | hello@fabloads.com | submitted (free review within 2 weeks) | 2026-12-30 | submissions/screenshots/mcpservers-org.png |
@@ -30,7 +30,7 @@ One-command installer for Claude Code, Cursor, Codex and Antigravity: `installer
 
 ## Notes (2026-12-30)
 
-- Chrome on the laptop is signed in to Claude, Google and the ad platforms, but NOT to github.com, glama.ai, smithery.ai, mcp.so, cursor.com or platform.openai.com.
+- Chrome on the laptop is signed in to Claude, Google and the ad platforms, but NOT to github.com, glama.ai, smithery.ai, cursor.com or platform.openai.com.
 - The OpenCode Playwright bridge (Chrome extension) detaches whenever a tab reaches a sign-in/OAuth page (github.com/login, claude.ai connector OAuth, glama.ai/sign-in), so sign-ins must be done by a human once; after that the bridge can fill the forms.
 - GitHub app approvals: only 'Only select repositories' → Fablo-Ads/fablo-marketplace (owner rule).
 
