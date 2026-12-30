@@ -1,9 +1,24 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "fablo": {
-      "type": "streamable-http",
-      "url": "https://fabloads.com/mcp"
+      "url": "https://fabloads.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://fabloads.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://fabloads.com/api/auth/oauth2/token",
+            "registrationUrl": "https://fabloads.com/api/auth/oauth2/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "fabloads",
+              "offline_access"
+            ]
+          }
+        }
+      }
     }
   }
 }
