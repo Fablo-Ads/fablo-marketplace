@@ -44,9 +44,9 @@ Submit new → **MCP connector** → Add custom connector → `https://fabloads.
 
 ## 3. OpenAI (ChatGPT + Codex plugin directory)
 
-platform.openai.com/plugins → Upload `dist/fablo-openai-1.0.0.zip` (build: `python3 scripts/build.py`). Needs: verified org/identity, a **reviewer demo account** (email+password, no 2FA, some credits, one brand) entered only in the portal, and a demo video URL.
+platform.openai.com/plugins → Upload `dist/fablo-openai-1.0.0.zip` (build: `python3 scripts/build.py`). Use the [Codex ZIP layout](https://developers.openai.com/plugins/deploy/submission#complete-metadata-examples): `.codex-plugin/plugin.json`, `.mcp.json` with OAuth DCR, `assets/` and `skills/`. Verify the domain as directed in the portal, connect the MCP and review the scan. Use a **dedicated reviewer demo account** (sample data only, password login without MFA, limited credits, one brand); enter credentials only in Review details. Run the cases before submission and include an accessible video walkthrough URL.
 - Display name: Fablo · Subtitle: AI video ads, UGC & static ads · Category: Creativity
-- Long description: in `openai/plugin.openai.json` (1366 chars; no credit/billing wording, no model names, per OpenAI's listing checks)
+- Long description: `interface.longDescription` in `openai/plugin.openai.json`.
 - Starter prompts: Make a 30-second UGC video ad for my skincare serum | Make 6 static Facebook ads from my product page | Remake this Meta Ad Library ad for my product
 - Positive test cases (exactly 5):
 

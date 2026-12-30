@@ -28,42 +28,50 @@
     "captions",
     "ecommerce ads"
   ],
+  "author": {
+    "name": "Fablo",
+    "email": "hello@fabloads.com",
+    "url": "https://fabloads.com"
+  },
+  "description": "Create and revise video and image ads for your brand using a connected Fablo account.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Fablo",
+    "shortDescription": "AI video ads, UGC & static ads",
+    "longDescription": "Make finished ads without leaving ChatGPT. Describe the ad you want, paste a product page, attach product photos or a Meta Ad Library link. Fablo's ad agent plans the angle, writes the script, produces the video or images and checks them before you get them.\n\nWhat you can make:\n• UGC-style video ads with AI creators: testimonials, demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n• Animated ads in many styles: 3D, claymation, anime, felt, papercraft, toy bricks, stop motion and motion graphics.\n• Product videos and AI presenter videos, with voiceover and word-timed captions.\n• Static image ads for Facebook and Instagram in feed and story sizes.\n• Hook variations of a winning ad, and a remake of a Meta Ad Library ad adapted to your product.\n• Long-form video sales letters built chapter by chapter.\n\nOn brand: Fablo reads your product page and keeps a brand profile (products, audience, tone, colours) for every later ad. Ask for changes in plain language; Fablo edits the ad and keeps the rest.\n\nWho it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\nGood to know: you get MP4 videos (vertical, square or landscape) and image files. Fablo does not post to your social accounts; it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app.",
+    "developerName": "Fablo",
+    "category": "Creativity",
+    "capabilities": [
+      "UGC-style video ads with AI creators",
+      "Animated ads in many styles",
+      "Product videos",
+      "AI presenter videos",
+      "Static image ads for Facebook and Instagram",
+      "Hook variations of a winning ad",
+      "Remake a Meta Ad Library ad for your product",
+      "Video sales letters",
+      "Script, voiceover and word-timed captions",
+      "Brand profile from your product page",
+      "Edits in plain language",
+      "Send creatives to Facebook and Instagram"
+    ],
+    "websiteURL": "https://fabloads.com",
+    "supportURL": "https://fabloads.com/how-to-connect/",
+    "privacyPolicyURL": "https://fabloads.com/privacy",
+    "termsOfServiceURL": "https://fabloads.com/terms",
+    "defaultPrompt": [
+      "Make a 30-second UGC video ad for my skincare serum",
+      "Make 6 static Facebook ads from my product page",
+      "Remake this Meta Ad Library ad for my product"
+    ],
+    "brandColor": "#D9642C",
+    "brandColorDark": "#D9642C",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
   "extensions": {
     "com.openai": {
-      "interface": {
-        "displayName": "Fablo",
-        "shortDescription": "AI video ads, UGC & static ads",
-        "longDescription": "Make finished ads without leaving ChatGPT. Describe the ad you want, paste a product page, attach product photos or a Meta Ad Library link. Fablo's ad agent plans the angle, writes the script, produces the video or images and checks them before you get them.\n\nWhat you can make:\n• UGC-style video ads with AI creators: testimonials, demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n• Animated ads in many styles: 3D, claymation, anime, felt, papercraft, toy bricks, stop motion and motion graphics.\n• Product videos and AI presenter videos, with voiceover and word-timed captions.\n• Static image ads for Facebook and Instagram in feed and story sizes.\n• Hook variations of a winning ad, and a remake of a Meta Ad Library ad adapted to your product.\n• Long-form video sales letters built chapter by chapter.\n\nOn brand: Fablo reads your product page and keeps a brand profile (products, audience, tone, colours) for every later ad. Ask for changes in plain language; Fablo edits the ad and keeps the rest.\n\nWho it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\nGood to know: you get MP4 videos (vertical, square or landscape) and image files. Fablo does not post to your social accounts; it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app. Help: hello@fabloads.com",
-        "developerName": "Fablo",
-        "category": "Creativity",
-        "capabilities": [
-          "UGC-style video ads with AI creators",
-          "Animated ads in many styles",
-          "Product videos",
-          "AI presenter videos",
-          "Static image ads for Facebook and Instagram",
-          "Hook variations of a winning ad",
-          "Remake a Meta Ad Library ad for your product",
-          "Video sales letters",
-          "Script, voiceover and word-timed captions",
-          "Brand profile from your product page",
-          "Edits in plain language",
-          "Send creatives to Facebook and Instagram"
-        ],
-        "websiteURL": "https://fabloads.com/how-to-connect/",
-        "supportURL": "mailto:hello@fabloads.com",
-        "privacyPolicyURL": "https://fabloads.com/privacy",
-        "termsOfServiceURL": "https://fabloads.com/terms",
-        "defaultPrompt": [
-          "Make a 30-second UGC video ad for my skincare serum",
-          "Make 6 static Facebook ads from my product page",
-          "Remake this Meta Ad Library ad for my product"
-        ],
-        "brandColor": "#D9642C",
-        "brandColorDark": "#D9642C",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
-      },
       "onboardingSkill": "./skills/fablo-setup/SKILL.md",
       "review": {
         "test_cases": {
@@ -101,15 +109,15 @@
           ],
           "negative": [
             {
-              "description": "Copy only, no ad production.",
+              "description": "Copy only. Suggest headlines directly without starting a Fablo production job.",
               "prompt": "Write three headline ideas for a coffee brand's Facebook ad."
             },
             {
-              "description": "General advice question.",
+              "description": "General advice. Answer directly without invoking Fablo.",
               "prompt": "What's the best aspect ratio for Instagram Reels ads?"
             },
             {
-              "description": "Stock search; Fablo makes new ads, it does not search stock libraries.",
+              "description": "Fablo makes ads, not stock searches. Suggest a stock library instead of generating a video.",
               "prompt": "Find me a free stock video of a beach."
             }
           ]

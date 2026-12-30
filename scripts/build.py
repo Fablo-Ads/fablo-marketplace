@@ -210,22 +210,24 @@ LONG = ("Make finished ads without leaving ChatGPT. Describe the ad you want, pa
   "Ask for changes in plain language; Fablo edits the ad and keeps the rest.\n\n"
   "Who it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\n"
   "Good to know: you get MP4 videos (vertical, square or landscape) and image files. Fablo does not post to your social accounts; "
-  f"it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app. Help: {EMAIL}")
+   "it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app.")
 assert len(LONG) <= 4000
 openai = {"name": NAME, "version": VERSION, "keywords": ["ai video ads","ugc ads","ai ugc","video ad maker","facebook ads","meta ads","instagram ads",
   "tiktok ads","static ads","ad creatives","product video","ai presenter","animated ads","explainer video","hook variations","ad remake",
   "competitor ads","meta ad library","vsl","video sales letter","performance marketing","creative testing","voiceover","captions","ecommerce ads"],
- "extensions": {"com.openai": {
+ "author": author, "description": "Create and revise video and image ads for your brand using a connected Fablo account.",
+ "skills": "./skills/", "mcpServers": "./.mcp.json",
   "interface": {"displayName": "Fablo", "shortDescription": "AI video ads, UGC & static ads", "longDescription": LONG, "developerName": "Fablo",
    "category": "Creativity",
    "capabilities": ["UGC-style video ads with AI creators","Animated ads in many styles","Product videos","AI presenter videos",
      "Static image ads for Facebook and Instagram","Hook variations of a winning ad","Remake a Meta Ad Library ad for your product",
      "Video sales letters","Script, voiceover and word-timed captions","Brand profile from your product page","Edits in plain language",
      "Send creatives to Facebook and Instagram"],
-   "websiteURL": f"{SITE}/how-to-connect/", "supportURL": f"mailto:{EMAIL}", "privacyPolicyURL": f"{SITE}/privacy", "termsOfServiceURL": f"{SITE}/terms",
+    "websiteURL": SITE, "supportURL": f"{SITE}/how-to-connect/", "privacyPolicyURL": f"{SITE}/privacy", "termsOfServiceURL": f"{SITE}/terms",
    "defaultPrompt": ["Make a 30-second UGC video ad for my skincare serum", "Make 6 static Facebook ads from my product page", "Remake this Meta Ad Library ad for my product"],
    "brandColor": "#D9642C", "brandColorDark": "#D9642C", "composerIcon": "./assets/icon.png", "logo": "./assets/icon.png"},
-  "onboardingSkill": "./skills/fablo-setup/SKILL.md",
+ "extensions": {"com.openai": {
+   "onboardingSkill": "./skills/fablo-setup/SKILL.md",
   "review": {"test_cases": {
    "positive": [
     {"description": "Read the account's brands. Free.", "prompt": "Which brands do I have in Fablo?", "tools_triggered": "list_brands",
@@ -241,14 +243,18 @@ openai = {"name": NAME, "version": VERSION, "keywords": ["ai video ads","ugc ads
      "tools_triggered": "list_chats, get_chat_updates, get_download_link",
      "expected_behavior": "Finds the newest chat, reads its files and returns a download link for the finished file."}],
    "negative": [
-    {"description": "Copy only, no ad production.", "prompt": "Write three headline ideas for a coffee brand's Facebook ad."},
-    {"description": "General advice question.", "prompt": "What's the best aspect ratio for Instagram Reels ads?"},
-    {"description": "Stock search; Fablo makes new ads, it does not search stock libraries.", "prompt": "Find me a free stock video of a beach."}]},
+     {"description": "Copy only. Suggest headlines directly without starting a Fablo production job.", "prompt": "Write three headline ideas for a coffee brand's Facebook ad."},
+     {"description": "General advice. Answer directly without invoking Fablo.", "prompt": "What's the best aspect ratio for Instagram Reels ads?"},
+     {"description": "Fablo makes ads, not stock searches. Suggest a stock library instead of generating a video.", "prompt": "Find me a free stock video of a beach."}]},
    "commerce": False,
    "commerce_description": "Fablo does not sell anything inside ChatGPT. Credits are bought in the Fablo app."},
   "publication": {"release_notes": "First release: make UGC video ads, animated ads, product and presenter videos, static Meta ads, hook variations, ad remakes and VSLs from ChatGPT."}}}}
 j("openai/plugin.openai.json", openai)
-j("openai/mcp.json", {"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json", "mcpServers": {NAME: {"type": "streamable-http", "url": MCP}}})
+oauth = f"{SITE}/api/auth/oauth2"
+j("openai/mcp.json", {"mcpServers": {NAME: {"url": MCP, "extensions": {"com.openai": {"auth": {
+    "type": "oauth", "authorizationUrl": f"{oauth}/authorize", "tokenUrl": f"{oauth}/token",
+    "registrationUrl": f"{oauth}/register", "client": {"mode": "dcr"}, "baseScopes": ["fabloads", "offline_access"]
+}}}}}})
 
 j("glama.json", {"$schema": "https://glama.ai/mcp/schemas/server.json", "maintainers": ["yaronbeen"]})
 j("registry/server.json", {"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
@@ -263,16 +269,23 @@ src = os.path.join(ROOT, "assets/icon-512.png")
 for dst in [f"{P}/.claude-plugin/icon.png", f"{P}/assets/logo.png", "openai/assets/icon.png"]:
     os.makedirs(os.path.dirname(os.path.join(ROOT, dst)), exist_ok=True); shutil.copy(src, os.path.join(ROOT, dst))
 
-# OpenAI upload ZIP: the plugin with the OpenAI manifest and mcp.json, other platforms' manifests dropped.
+# OpenAI dashboard: Codex format, separate from the generic plugin and MCP manifests.
 os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
 zp = os.path.join(ROOT, f"dist/fablo-openai-{VERSION}.zip")
 with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(os.path.join(ROOT, "openai/plugin.openai.json"), "plugin.json")
-    z.write(os.path.join(ROOT, "openai/mcp.json"), "mcp.json")
+    z.write(os.path.join(ROOT, "openai/plugin.openai.json"), ".codex-plugin/plugin.json")
+    z.write(os.path.join(ROOT, "openai/mcp.json"), ".mcp.json")
     z.write(os.path.join(ROOT, "openai/assets/icon.png"), "assets/icon.png")
     for s in SKILLS:
         for f in ["SKILL.md", "agents/openai.yaml"]:
             z.write(os.path.join(ROOT, P, "skills", s["id"], f), f"skills/{s['id']}/{f}")
+with zipfile.ZipFile(zp) as z:
+    manifest = json.loads(z.read(".codex-plugin/plugin.json"))
+    server = json.loads(z.read(manifest["mcpServers"].removeprefix("./")))["mcpServers"][NAME]
+    assert server["extensions"]["com.openai"]["auth"]["client"]["mode"] == "dcr"
+    assert manifest["interface"]["supportURL"].startswith("https://")
+    assert len([n for n in z.namelist() if n.endswith("/SKILL.md")]) == len(SKILLS)
+    assert manifest["extensions"]["com.openai"]["onboardingSkill"].removeprefix("./") in z.namelist()
 # Claude skill ZIP for Free plans without plugins (upload at claude.ai/customize/skills)
 zp2 = os.path.join(ROOT, "dist/fablo-skills.zip")
 with zipfile.ZipFile(zp2, "w", zipfile.ZIP_DEFLATED) as z:
