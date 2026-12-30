@@ -23,7 +23,7 @@ Everything below is true about the live product on 2026-12-30 (MCP at https://fa
 | Category | Creativity / Marketing / Design & media |
 | Data handling (truthful) | Prompts and uploaded files are stored in the user's Fablo account and sent to the AI providers Fablo uses to make the ad; no selling of data; users delete chats/files in the app; tokens: 1 h access, 30 d refresh, revocable in Settings → Connections. |
 
-## 1. Claude directory: plugin bundle (do this first; CreativeClaw's route)
+## 1. Claude directory: plugin bundle (do this first)
 
 claude.ai/directory/manage → Submit new → **Plugin bundle**
 - Repository: `https://github.com/Fablo-Ads/fablo-marketplace/tree/main/plugins/fablo` → Validate (passed on 2026-12-30: 7 checks, 10 skills, 1 MCP server, 5 non-blocking warnings).
@@ -34,7 +34,7 @@ claude.ai/directory/manage → Submit new → **Plugin bundle**
 
     > Make finished video ads and static ad creatives in chat: UGC ads with AI creators, animated ads, product videos, AI presenter videos and Meta static ad sets, with script, voiceover and captions. Remake a Meta Ad Library ad for your product, test hook variations, plan a VSL. Fablo's ad agent plans, produces and checks each ad for TikTok, Reels, Shorts and Facebook. After adding, open the Connectors tab and sign in to Fablo.
   - Keywords: video-ads, ai-video-ads, ugc-ads, ai-ugc, ad-creatives, facebook-ads, meta-ads, tiktok-ads, static-ads, product-videos, ai-presenter, animated-ads, hook-variations, ad-remake, competitor-ads, meta-ad-library, vsl, video-sales-letter, performance-marketing, creative-testing, short-form-video, voiceover, captions, fablo
-- Cut-down listing (CreativeClaw's approach): one plugin, Markdown/JSON/PNG only (no scripts, the non-Verified allow-list), no hooks, no local MCP server, no billing words in the description.
+- Cut-down listing (within the directory policy): one plugin, Markdown/JSON/PNG only (no scripts, the non-Verified allow-list), no hooks, no local MCP server, no billing words in the description.
 - Auto-publish passing versions: on.
 
 ## 2. Claude directory: MCP connector
@@ -110,6 +110,13 @@ Fork from yaronbeen, add under **Marketing** (alphabetical), PR description must
   [![Fablo MCP connector](https://glama.ai/mcp/connectors/com.fabloads/fabloads/badges/score.svg)](https://glama.ai/mcp/connectors/com.fabloads/fabloads)
   🔐 - AI ad agent: makes UGC video ads, animated ads, product videos and static ads from chat.
 ```
+
+## Pricing and free-credit lines (only where a form asks)
+
+- "Pay as you go from $5, no subscription; top-up credits never expire. Monthly plans add bonus credits."
+- Positioning: "You pay for finished ads, not single generations. Fablo is built for ad work, checks each ad before delivery and learns your brand from your feedback, so you get there in fewer attempts."
+- Free trial: say "new accounts get free credits after email verification" **only after #178 is live in prod**; do not state a number before then. All output, free credits included, can be used commercially: never write "watermark" or "evaluation only".
+- Never name or compare other tools, and no per-image or per-model prices.
 
 ## Done already
 Official MCP Registry (live, com.fabloads/fabloads), mcpservers.org (submitted), MCP.Directory (submitted), GitHub repo (public). Docker MCP Registry: repo archived. PulseMCP: paused (imports from the registry later).

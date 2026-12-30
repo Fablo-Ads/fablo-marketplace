@@ -48,7 +48,7 @@ Then run `/mcp`, pick fablo and choose Authenticate. Connector only: `claude mcp
 
 ## Cost
 
-Signing up is free. Producing ads uses Fablo credits: one-time top-ups at 200 credits per $1 or monthly plans. See https://fabloads.com/pricing.md.
+Pay as you go from $5, no subscription; top-up credits never expire. Monthly plans add bonus credits. You pay for finished ads, not single generations: Fablo is built for ad work, checks each ad before delivery and learns your brand from your feedback, so you get a usable ad in fewer attempts. See https://fabloads.com/pricing/.
 
 ## Maintainers
 
