@@ -1,0 +1,115 @@
+# Submission packets (ready to paste)
+
+Everything below is true about the live product on 2026-12-30 (MCP at https://fabloads.com/mcp, 10 tools). Submit with Yaron's own accounts in Chrome. On every GitHub authorization: **Only select repositories → Fablo-Ads/fablo-marketplace**. Log the result in `SUBMISSIONS.md`.
+
+## Shared facts
+
+| Field | Value |
+|---|---|
+| Name | Fablo |
+| Search name (Claude display name) | Fablo: AI Video Ads, UGC Ads & Ad Creatives |
+| One line (≤100) | AI ad agent: UGC video ads, animated ads, product videos and static ads from chat. |
+| Subtitle (≤30) | AI video ads, UGC & static ads |
+| MCP URL | https://fabloads.com/mcp (Streamable HTTP) |
+| Auth | OAuth 2.1, PKCE S256, Dynamic Client Registration; scopes `fabloads offline_access`; "Always required" |
+| Protected resource | https://fabloads.com/.well-known/oauth-protected-resource/mcp |
+| Auth server metadata | https://fabloads.com/.well-known/oauth-authorization-server/api/auth |
+| Server card | https://fabloads.com/.well-known/mcp/server-card.json |
+| Icon | https://fabloads.com/icon-512.png (repo: assets/icon-512.png, 512×512 PNG) |
+| Website / docs | https://fabloads.com · https://fabloads.com/how-to-connect/ · https://fabloads.com/developers.md |
+| Support | hello@fabloads.com (support URL: mailto:hello@fabloads.com) |
+| Privacy / Terms | https://fabloads.com/privacy · https://fabloads.com/terms |
+| Repo | https://github.com/Fablo-Ads/fablo-marketplace (plugin folder `plugins/fablo`) |
+| Category | Creativity / Marketing / Design & media |
+| Data handling (truthful) | Prompts and uploaded files are stored in the user's Fablo account and sent to the AI providers Fablo uses to make the ad; no selling of data; users delete chats/files in the app; tokens: 1 h access, 30 d refresh, revocable in Settings → Connections. |
+
+## 1. Claude directory: plugin bundle (do this first; CreativeClaw's route)
+
+claude.ai/directory/manage → Submit new → **Plugin bundle**
+- Repository: `https://github.com/Fablo-Ads/fablo-marketplace/tree/main/plugins/fablo` → Validate (passed on 2026-12-30: 7 checks, 10 skills, 1 MCP server, 5 non-blocking warnings).
+- If "Connect GitHub" appears: connect yaronbeen, **only** Fablo-Ads/fablo-marketplace.
+- Listing fields come from `plugins/fablo/.claude-plugin/plugin.json`:
+  - Display name: `Fablo: AI Video Ads, UGC Ads & Ad Creatives`
+  - Description (426 chars, under the 500 cut-off):
+
+    > Make finished video ads and static ad creatives in chat: UGC ads with AI creators, animated ads, product videos, AI presenter videos and Meta static ad sets, with script, voiceover and captions. Remake a Meta Ad Library ad for your product, test hook variations, plan a VSL. Fablo's ad agent plans, produces and checks each ad for TikTok, Reels, Shorts and Facebook. After adding, open the Connectors tab and sign in to Fablo.
+  - Keywords: video-ads, ai-video-ads, ugc-ads, ai-ugc, ad-creatives, facebook-ads, meta-ads, tiktok-ads, static-ads, product-videos, ai-presenter, animated-ads, hook-variations, ad-remake, competitor-ads, meta-ad-library, vsl, video-sales-letter, performance-marketing, creative-testing, short-form-video, voiceover, captions, fablo
+- Cut-down listing (CreativeClaw's approach): one plugin, Markdown/JSON/PNG only (no scripts, the non-Verified allow-list), no hooks, no local MCP server, no billing words in the description.
+- Auto-publish passing versions: on.
+
+## 2. Claude directory: MCP connector
+
+Submit new → **MCP connector** → Add custom connector → `https://fabloads.com/mcp` → sign in to Fablo → Allow. URL config: everyone uses the same URL. Authentication: Always required, OAuth, **Dynamic Client Registration**. Setup guide for admins: https://fabloads.com/how-to-connect/#claude. Then link it to the plugin bundle.
+
+## 3. OpenAI (ChatGPT + Codex plugin directory)
+
+platform.openai.com/plugins → Upload `dist/fablo-openai-1.0.0.zip` (build: `python3 scripts/build.py`). Needs: verified org/identity, a **reviewer demo account** (email+password, no 2FA, some credits, one brand) entered only in the portal, and a demo video URL.
+- Display name: Fablo · Subtitle: AI video ads, UGC & static ads · Category: Creativity
+- Long description: in `openai/plugin.openai.json` (1366 chars; no credit/billing wording, no model names, per OpenAI's listing checks)
+- Starter prompts: Make a 30-second UGC video ad for my skincare serum | Make 6 static Facebook ads from my product page | Remake this Meta Ad Library ad for my product
+- Positive test cases (exactly 5):
+
+1. **Read the account's brands. Free.**
+   - Prompt: `Which brands do I have in Fablo?`
+   - Tools: list_brands
+   - Expected: Lists the demo account's brands with the default first. Nothing is produced.
+2. **Browse templates. Free.**
+   - Prompt: `Show me Fablo's static ad templates.`
+   - Tools: list_templates
+   - Expected: Lists static templates with name, format, aspect and what each is good for.
+3. **Check the balance. Free.**
+   - Prompt: `How many Fablo credits do I have left?`
+   - Tools: get_credits
+   - Expected: States the demo account's credit balance.
+4. **Start a UGC ad chat. Uses demo credits once the agent starts paid work.**
+   - Prompt: `Make a 15-second UGC video ad for the demo brand's main product.`
+   - Tools: list_brands, send_message, get_chat_updates
+   - Expected: Starts a Fablo chat with the request unedited, shows the agent's plan and expected cost, relays its questions, and when the ad is ready gives a download link.
+5. **Find an earlier chat and its files. Free.**
+   - Prompt: `Find my last Fablo ad and give me a download link.`
+   - Tools: list_chats, get_chat_updates, get_download_link
+   - Expected: Finds the newest chat, reads its files and returns a download link for the finished file.
+
+- Negative test cases (exactly 3):
+
+1. **Copy only, no ad production.**
+   - Prompt: `Write three headline ideas for a coffee brand's Facebook ad.`
+2. **General advice question.**
+   - Prompt: `What's the best aspect ratio for Instagram Reels ads?`
+3. **Stock search; Fablo makes new ads, it does not search stock libraries.**
+   - Prompt: `Find me a free stock video of a beach.`
+
+- Commerce: no (credits are bought in the Fablo app).
+
+## 4. Cursor marketplace
+
+cursor.com/marketplace/publish → repo `https://github.com/Fablo-Ads/fablo-marketplace` (manifest `plugins/fablo/.cursor-plugin/plugin.json`, marketplace `.cursor-plugin/marketplace.json`, MIT, logo `plugins/fablo/assets/logo.png`).
+
+## 5. Glama (connector)
+
+glama.ai/mcp/connectors → Add Server → Hosted endpoint: name `Fablo`, description (one line above), URL `https://fabloads.com/mcp`. (It may already appear via the MCP Registry sync; then use "claim".) Repo `glama.json` lists maintainer yaronbeen.
+
+## 6. Smithery
+
+smithery.ai/new → Server ID `fablo` → URL `https://fabloads.com/mcp` → Skip config. OAuth server: the scan reads the static card at /.well-known/mcp/server-card.json (live). Then Edit → description (one line), homepage https://fabloads.com.
+
+## 7. mcp.so
+
+mcp.so/submit?type=remote-server → name Fablo, URL `https://fabloads.com/mcp`, repo link. Only paid tiers ($39–69) were visible: needs Yaron's OK.
+
+## 8. MCP Market
+
+mcpmarket.com/submit → repo `https://github.com/Fablo-Ads/fablo-marketplace` (one human click past the Vercel checkpoint).
+
+## 9. awesome-remote-mcp-servers (after Glama lists it)
+
+Fork from yaronbeen, add under **Marketing** (alphabetical), PR description must link a fabloads.com page that links to the Glama listing (add the badge to /how-to-connect/ first):
+
+```markdown
+- [Fablo](https://fabloads.com/how-to-connect/) `https://fabloads.com/mcp`
+  [![Fablo MCP connector](https://glama.ai/mcp/connectors/com.fabloads/fabloads/badges/score.svg)](https://glama.ai/mcp/connectors/com.fabloads/fabloads)
+  🔐 - AI ad agent: makes UGC video ads, animated ads, product videos and static ads from chat.
+```
+
+## Done already
+Official MCP Registry (live, com.fabloads/fabloads), mcpservers.org (submitted), MCP.Directory (submitted), GitHub repo (public). Docker MCP Registry: repo archived. PulseMCP: paused (imports from the registry later).
