@@ -17,7 +17,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 11 | MCP Market | mcpmarket.com/submit | repo URL | | blocked: Vercel bot checkpoint (429) for scripts; the Chrome bridge detaches on the page — needs a human click | 2026-12-30 | |
 | 12 | mcpservers.org | mcpservers.org/submit | name Fablo, Marketing, remote https://fabloads.com/mcp (OAuth), docs fabloads.com/how-to-connect/, free plan | hello@fabloads.com | submitted (free review within 2 weeks) | 2026-12-30 | submissions/screenshots/mcpservers-org.png |
 | 13 | MCP.Directory | mcp.directory/submit | repo github.com/Fablo-Ads/fablo-marketplace, one-line description | hello@fabloads.com | submitted ("Server submitted for review!", publish within 24h) | 2026-12-30 | API answer {"ok":true} |
-| 14 | awesome-remote-mcp-servers | github.com/punkpeye/awesome-remote-mcp-servers (PR) | one line | yaronbeen | blocked: CONTRIBUTING requires a Glama connector badge and a page on our site linking to it; waits for #7 | 2026-12-30 | |
+| 14 | awesome-remote-mcp-servers | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/10915 | one line | yaronbeen | submitted (PR open; CI labels endpoint-ok, has-connector; backlink https://fabloads.com/how-to-connect/ live via Fablo PR #184). Repo starred (required). Waits for maintainer merge | 2026-12-30 | entry under Marketing: Fablo, `https://fabloads.com/mcp`, OAuth, Glama badge com.fabloads/fabloads |
 | 15 | Docker MCP Registry | github.com/docker/mcp-registry (PR) | servers/fablo/server.yaml (prepared) | yaronbeen | blocked: repo archived on 2026-12-16 (read-only), PR refused | 2026-12-30 | |
 
 ## Priority (Yaron, 2026-12-30)
