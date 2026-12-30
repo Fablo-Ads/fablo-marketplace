@@ -8,7 +8,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 2 | Official MCP Registry | registry.modelcontextprotocol.io | com.fabloads/fabloads v1.0.0 | domain auth | live | 2026-12-30 | https://registry.modelcontextprotocol.io/v0.1/servers?search=com.fabloads&version=latest |
 | 3 | Claude directory (plugin bundle) | claude.ai/directory/manage | plugins/fablo | Fablo | not submitted: packaging validation passed, but generation requires written permission | 2026-12-30 | [Policy §4.B](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) |
 | 4 | Claude directory (MCP connector) | claude.ai/directory/manage | https://fabloads.com/mcp | Fablo | not submitted: same policy as #3. A custom user connection is not a directory listing. | 2026-12-30 | Dashboard: 0 submissions |
-| 5 | OpenAI / ChatGPT + Codex plugin directory | platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | publisher | blocked before upload: developer identity verification | 2026-12-30 | Portal: “Complete identity verification” |
+| 5 | OpenAI / ChatGPT + Codex plugin directory | https://platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | publisher | draft uploaded, not submitted: domain verification, MCP connection and scan, reviewer account, testing and recording pending | 2026-12-30 | Portal: Fablo 1.0.0 · Draft, 10 skills, 1 MCP |
 | 6 | Cursor marketplace | cursor.com/marketplace/publish | repo link | Yaron's Cursor | blocked: cursor.com not signed in in Chrome | 2026-12-30 | |
 | 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | official registry sync | live, unclaimed; endpoint proof pending, health checks need investigation | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
 | 8 | Smithery | smithery.ai/new | — | — | old intake unavailable; accounts retired, public directory remains | 2026-12-30 | https://www.smithery.ai/ |
@@ -28,7 +28,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 
 ## Priority (Yaron, 2026-12-30)
 
-1. OpenAI publisher verification; Claude requires a separate eligibility review.
+1. Complete the existing OpenAI draft; Claude requires a separate eligibility review.
 2. Glama endpoint claim and connector health.
 3. Check open submissions before sending anything new.
 
