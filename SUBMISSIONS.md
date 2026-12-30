@@ -10,10 +10,10 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 4 | Claude directory (MCP connector) | claude.ai/directory/manage | https://fabloads.com/mcp | Fablo | not submitted: same policy as #3. A custom user connection is not a directory listing. | 2026-12-30 | Dashboard: 0 submissions |
 | 5 | OpenAI / ChatGPT + Codex plugin directory | https://platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | publisher | draft uploaded, not submitted: domain verification, MCP connection and scan, reviewer account, testing and recording pending | 2026-12-30 | Portal: Fablo 1.0.0 · Draft, 10 skills, 1 MCP |
 | 6 | Cursor marketplace | cursor.com/marketplace/publish | repo link | Yaron's Cursor | blocked: cursor.com not signed in in Chrome | 2026-12-30 | |
-| 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | official registry sync | live, unclaimed; endpoint proof pending, health checks need investigation | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
+| 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | official registry sync | live, unclaimed; claiming requires public domain proof for fabloads.com (not just a sign-in); health checks need investigation | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
 | 8 | Smithery | smithery.ai/new | — | — | old intake unavailable; accounts retired, public directory remains | 2026-12-30 | https://www.smithery.ai/ |
 | 9 | mcp.so (remote server) | mcp.so/submit?type=remote-server | https://fabloads.com/mcp | Yaron's mcp.so | skipped: Yaron decided not to pay ($39-$69 listing only); no signup, no payment | 2026-12-30 | |
-| 10 | PulseMCP | https://www.pulsemcp.com/submit | https://fabloads.com/.well-known/ard.json | no account | in review | 2026-12-30 | “We are reviewing your catalog” — manual review required. |
+| 10 | PulseMCP | https://www.pulsemcp.com/submit | https://fabloads.com/.well-known/ard.json | no account | submitted, pending human review (receipt kept locally; do not resubmit) | 2026-12-30 | “We are reviewing your catalog” — a person reviews before anything is listed. |
 | 11 | MCP Market | mcpmarket.com/submit | repo URL | | blocked: Vercel bot checkpoint (429) for scripts; the Chrome bridge detaches on the page — needs a human click | 2026-12-30 | |
 | 12 | mcpservers.org | mcpservers.org/submit | name Fablo, Marketing, remote https://fabloads.com/mcp (OAuth), docs fabloads.com/how-to-connect/, free plan | hello@fabloads.com | submitted (free review within 2 weeks) | 2026-12-30 | submissions/screenshots/mcpservers-org.png |
 | 13 | MCP.Directory | mcp.directory/submit | repo github.com/Fablo-Ads/fablo-marketplace, one-line description | hello@fabloads.com | submitted ("Server submitted for review!", publish within 24h) | 2026-12-30 | API answer {"ok":true} |
@@ -29,7 +29,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 ## Priority (Yaron, 2026-12-30)
 
 1. Complete the existing OpenAI draft; Claude requires a separate eligibility review.
-2. Glama endpoint claim and connector health.
+2. Glama claim (needs public domain proof for fabloads.com) and connector health.
 3. Check open submissions before sending anything new.
 
 One-command installer for Claude Code, Cursor, Codex and Antigravity: `installer/` (`npx -y @fabloads/mcp install`), drafted, not on npm yet (needs a person with npm access, see installer/README.md).
