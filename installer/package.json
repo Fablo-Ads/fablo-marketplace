@@ -1,0 +1,16 @@
+{
+  "name": "@fabloads/mcp",
+  "version": "1.0.0",
+  "description": "One command to add the Fablo MCP server (AI video and static ads) and the Fablo skills to Claude Code, Cursor, Codex and Google Antigravity.",
+  "bin": { "fablo-mcp": "bin/fablo-mcp.js" },
+  "files": ["bin", "skills", "README.md", "LICENSE"],
+  "scripts": {
+    "prepack": "rm -rf skills && cp -r ../plugins/fablo/skills skills && cp ../LICENSE LICENSE",
+    "test": "node --test test/install.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "homepage": "https://fabloads.com/how-to-connect/",
+  "repository": { "type": "git", "url": "git+https://github.com/Fablo-Ads/fablo-marketplace.git", "directory": "installer" },
+  "license": "MIT",
+  "keywords": ["mcp", "fablo", "video-ads", "ugc-ads", "claude-code", "cursor", "codex", "antigravity"]
+}

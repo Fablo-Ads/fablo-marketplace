@@ -10,7 +10,7 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 4 | Claude directory (MCP connector) | claude.ai/directory/manage → Submit new → MCP connector | https://fabloads.com/mcp | same | blocked: step 1 needs the connector added + Fablo OAuth sign-in; the bridge loses the tab when Claude opens the OAuth flow (tried 3 times) | 2026-12-30 | |
 | 5 | OpenAI / ChatGPT + Codex plugin directory | platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | Yaron's OpenAI org (verified identity) | blocked: platform.openai.com not signed in in Chrome; also needs a reviewer demo account + video and verified org (human) | 2026-12-30 | |
 | 6 | Cursor marketplace | cursor.com/marketplace/publish | repo link | Yaron's Cursor | blocked: cursor.com not signed in in Chrome | 2026-12-30 | |
-| 7 | Glama (connector) | glama.ai/mcp/connectors → Add Server → Hosted endpoint | https://fabloads.com/mcp | Yaron's Glama | blocked: glama.ai not signed in (sign-in = Google/GitHub/Discord; bridge detaches on sign-in pages). Also auto-synced from the MCP Registry within an hour once #2 is done | 2026-12-30 | |
+| 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | auto-synced from the official MCP Registry | live (auto-listed, unclaimed). Next: sign in to Glama and claim it (claim checks fabloads.com) to edit the listing and see health checks | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
 | 8 | Smithery | smithery.ai/new | https://fabloads.com/mcp (scanner reads /.well-known/mcp/server-card.json, live) | Yaron's Smithery | blocked: smithery.ai not signed in | 2026-12-30 | |
 | 9 | mcp.so (remote server) | mcp.so/submit?type=remote-server | https://fabloads.com/mcp | Yaron's mcp.so | blocked: not signed in; only a paid listing ($39-$69) was visible, needs Yaron's OK to pay | 2026-12-30 | |
 | 10 | PulseMCP | pulsemcp.com/submit | — | — | blocked: submissions paused (checked Dec 2026); it imports from the official MCP Registry when it reopens | 2026-12-30 | |
@@ -19,6 +19,14 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 13 | MCP.Directory | mcp.directory/submit | repo github.com/Fablo-Ads/fablo-marketplace, one-line description | hello@fabloads.com | submitted ("Server submitted for review!", publish within 24h) | 2026-12-30 | API answer {"ok":true} |
 | 14 | awesome-remote-mcp-servers | github.com/punkpeye/awesome-remote-mcp-servers (PR) | one line | yaronbeen | blocked: CONTRIBUTING requires a Glama connector badge and a page on our site linking to it; waits for #7 | 2026-12-30 | |
 | 15 | Docker MCP Registry | github.com/docker/mcp-registry (PR) | servers/fablo/server.yaml (prepared) | yaronbeen | blocked: repo archived on 2026-12-16 (read-only), PR refused | 2026-12-30 | |
+
+## Priority (Yaron, 2026-12-30)
+
+1. Claude directory (#3 plugin, #4 connector) and ChatGPT (#5) first. Only Postiz and Adspirer are in both the Claude and the ChatGPT stores, and they get the strongest results.
+2. Then the free ones: Glama (#7, now live; claim it) and Smithery (#8).
+3. The rest after that.
+
+One-command installer for Claude Code, Cursor, Codex and Antigravity: `installer/` (`npx -y @fabloads/mcp install`), drafted, not on npm yet (needs a person with npm access, see installer/README.md).
 
 ## Notes (2026-12-30)
 
