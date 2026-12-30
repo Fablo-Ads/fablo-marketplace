@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Edit an ad"
+  short_description: "Change an ad Fablo made"
+  default_prompt: "Use $fablo-edit-ad to make my last ad 9:16 and shorten it to 15 seconds."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

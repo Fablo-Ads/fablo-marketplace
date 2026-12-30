@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Hook variations"
+  short_description: "Test new hooks on a winning ad"
+  default_prompt: "Use $fablo-hook-variations to make 5 new hooks for my best ad."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

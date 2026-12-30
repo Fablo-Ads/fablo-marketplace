@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Meta static ad set"
+  short_description: "Make a set of static image ads for Meta"
+  default_prompt: "Use $fablo-static-ads to make 6 static Meta ads for my product."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

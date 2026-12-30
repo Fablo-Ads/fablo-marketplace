@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Competitor ad remake"
+  short_description: "Remake a Meta Ad Library ad for your product"
+  default_prompt: "Use $fablo-competitor-ad-remake to remake this Meta ad for my product: <link>"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

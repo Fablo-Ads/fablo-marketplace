@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Product video"
+  short_description: "Make a product video ad from product photos"
+  default_prompt: "Use $fablo-product-video to make a 15-second product video from these photos."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

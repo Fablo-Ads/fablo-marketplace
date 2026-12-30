@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — AI presenter video"
+  short_description: "Make a presenter-led explainer ad"
+  default_prompt: "Use $fablo-ai-presenter to make a presenter video explaining my offer."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

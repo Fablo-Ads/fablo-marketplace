@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Get started with Fablo"
+  short_description: "Connect Fablo and make your first ad"
+  default_prompt: "Use $fablo-setup to connect Fablo and make my first ad."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

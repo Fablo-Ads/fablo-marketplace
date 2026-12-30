@@ -1,0 +1,43 @@
+{
+  "name": "fablo",
+  "displayName": "Fablo: AI Video Ads, UGC Ads & Ad Creatives",
+  "version": "1.0.0",
+  "description": "Make finished video ads and static ad creatives in chat: UGC ads with AI creators, animated ads, product videos, AI presenter videos and Meta static ad sets, with script, voiceover and captions. Remake a Meta Ad Library ad for your product, test hook variations, plan a VSL. Fablo's ad agent plans, produces and checks each ad for TikTok, Reels, Shorts and Facebook. After adding, open the Connectors tab and sign in to Fablo.",
+  "author": {
+    "name": "Fablo",
+    "email": "hello@fabloads.com",
+    "url": "https://fabloads.com"
+  },
+  "homepage": "https://fabloads.com",
+  "repository": "https://github.com/Fablo-Ads/fablo-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "video-ads",
+    "ai-video-ads",
+    "ugc-ads",
+    "ai-ugc",
+    "ad-creatives",
+    "facebook-ads",
+    "meta-ads",
+    "tiktok-ads",
+    "static-ads",
+    "product-videos",
+    "ai-presenter",
+    "animated-ads",
+    "hook-variations",
+    "ad-remake",
+    "competitor-ads",
+    "meta-ad-library",
+    "vsl",
+    "video-sales-letter",
+    "performance-marketing",
+    "creative-testing",
+    "short-form-video",
+    "voiceover",
+    "captions",
+    "fablo"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}

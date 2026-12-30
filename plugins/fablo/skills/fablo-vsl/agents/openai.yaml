@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Video sales letter"
+  short_description: "Turn a script into a long-form VSL"
+  default_prompt: "Use $fablo-vsl to turn my 3-minute script into a video sales letter."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true

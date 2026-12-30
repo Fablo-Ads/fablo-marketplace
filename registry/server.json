@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.fabloads/fabloads",
+  "title": "Fablo",
+  "description": "AI ad agent: UGC video ads, animated ads, product videos and static ads from chat.",
+  "version": "1.0.0",
+  "websiteUrl": "https://fabloads.com",
+  "repository": {
+    "url": "https://github.com/Fablo-Ads/fablo-marketplace",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://fabloads.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fabloads.com/mcp"
+    }
+  ]
+}

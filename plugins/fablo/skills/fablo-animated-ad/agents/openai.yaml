@@ -1,0 +1,13 @@
+interface:
+  display_name: "Fablo — Animated ad"
+  short_description: "Make an animated ad in a chosen style"
+  default_prompt: "Use $fablo-animated-ad to make a claymation ad for my app."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fablo"
+      description: "Fablo ad agent: chats, brands, templates, files and credits"
+      transport: "streamable_http"
+      url: "https://fabloads.com/mcp"
+policy:
+  allow_implicit_invocation: true
