@@ -10,7 +10,7 @@ This repository holds the Fablo plugin for Claude, Claude Code, Codex, ChatGPT a
 
 ## Install
 
-**Claude (web, Desktop, mobile):** add Fablo from Claude's plugin directory, open the plugin's **Connectors** tab, connect and sign in. Without plugins: Customize → Connectors → Add custom connector, URL `https://fabloads.com/mcp`.
+**Claude (web):** in Customize → Connectors, choose **Add custom connector**, enter `https://fabloads.com/mcp` and sign in to Fablo. This is a custom connection, not a Claude Directory listing.
 
 **Claude Code:**
 

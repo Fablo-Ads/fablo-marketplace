@@ -5,33 +5,38 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | # | Directory | Submit URL | What is submitted | Account | Status | Date | Listing / evidence |
 |---|---|---|---|---|---|---|---|
 | 1 | GitHub marketplace repo | github.com/Fablo-Ads/fablo-marketplace | this repo (Claude/Codex/Cursor marketplace, skills) | yaronbeen (Fablo-Ads admin) | live (public) | 2026-12-30 | https://github.com/Fablo-Ads/fablo-marketplace |
-| 2 | Official MCP Registry | `mcp-publisher publish` (registry.modelcontextprotocol.io) | registry/server.json, name com.fabloads/fabloads v1.0.0 | domain auth via https://fabloads.com/.well-known/mcp-registry-auth (Fablo-Ads/fablo#179, merged); key ~/.config/fablo-registry/key.pem | live (published) | 2026-12-30 | https://registry.modelcontextprotocol.io/v0/servers?search=com.fabloads (Glama syncs registry entries hourly; PulseMCP imports on reopening) |
-| 3 | Claude directory (plugin bundle) | claude.ai/directory/manage → Submit new → Plugin bundle | plugins/fablo | Yaron's claude.ai (Ultra), GitHub connected | blocked: validation PASSED (main @389e746, 7 checks, 10 skills, 1 MCP server, 5 warnings), but submit needs 'Connect GitHub' for the Claude org; github.com is not signed in in Chrome and the Playwright bridge detaches on github.com/login | 2026-12-30 | submissions/screenshots/claude-plugin-validate.png |
-| 4 | Claude directory (MCP connector) | claude.ai/directory/manage → Submit new → MCP connector | https://fabloads.com/mcp | same | blocked: step 1 needs the connector added + Fablo OAuth sign-in; the bridge loses the tab when Claude opens the OAuth flow (tried 3 times) | 2026-12-30 | |
-| 5 | OpenAI / ChatGPT + Codex plugin directory | platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | Yaron's OpenAI org (verified identity) | blocked: platform.openai.com not signed in in Chrome; also needs a reviewer demo account + video and verified org (human) | 2026-12-30 | |
+| 2 | Official MCP Registry | registry.modelcontextprotocol.io | com.fabloads/fabloads v1.0.0 | domain auth | live | 2026-12-30 | https://registry.modelcontextprotocol.io/v0.1/servers?search=com.fabloads&version=latest |
+| 3 | Claude directory (plugin bundle) | claude.ai/directory/manage | plugins/fablo | Fablo | not submitted: packaging validation passed, but generation requires written permission | 2026-12-30 | [Policy §4.B](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) |
+| 4 | Claude directory (MCP connector) | claude.ai/directory/manage | https://fabloads.com/mcp | Fablo | not submitted: same policy as #3. A custom user connection is not a directory listing. | 2026-12-30 | Dashboard: 0 submissions |
+| 5 | OpenAI / ChatGPT + Codex plugin directory | platform.openai.com/plugins | dist/fablo-openai-1.0.0.zip | publisher | blocked before upload: developer identity verification | 2026-12-30 | Portal: “Complete identity verification” |
 | 6 | Cursor marketplace | cursor.com/marketplace/publish | repo link | Yaron's Cursor | blocked: cursor.com not signed in in Chrome | 2026-12-30 | |
-| 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | auto-synced from the official MCP Registry | live (auto-listed, unclaimed). Next: sign in to Glama and claim it (claim checks fabloads.com) to edit the listing and see health checks | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
-| 8 | Smithery | smithery.ai/new | https://fabloads.com/mcp (scanner reads /.well-known/mcp/server-card.json, live) | Yaron's Smithery | blocked: smithery.ai not signed in | 2026-12-30 | |
+| 7 | Glama (connector) | glama.ai/mcp/connectors | https://fabloads.com/mcp | official registry sync | live, unclaimed; endpoint proof pending, health checks need investigation | 2026-12-30 | https://glama.ai/mcp/connectors/com.fabloads/fabloads |
+| 8 | Smithery | smithery.ai/new | — | — | old intake unavailable; accounts retired, public directory remains | 2026-12-30 | https://www.smithery.ai/ |
 | 9 | mcp.so (remote server) | mcp.so/submit?type=remote-server | https://fabloads.com/mcp | Yaron's mcp.so | skipped: Yaron decided not to pay ($39-$69 listing only); no signup, no payment | 2026-12-30 | |
-| 10 | PulseMCP | pulsemcp.com/submit | — | — | blocked: submissions paused (checked Dec 2026); it imports from the official MCP Registry when it reopens | 2026-12-30 | |
+| 10 | PulseMCP | https://www.pulsemcp.com/submit | https://fabloads.com/.well-known/ard.json | no account | in review | 2026-12-30 | “We are reviewing your catalog” — manual review required. |
 | 11 | MCP Market | mcpmarket.com/submit | repo URL | | blocked: Vercel bot checkpoint (429) for scripts; the Chrome bridge detaches on the page — needs a human click | 2026-12-30 | |
 | 12 | mcpservers.org | mcpservers.org/submit | name Fablo, Marketing, remote https://fabloads.com/mcp (OAuth), docs fabloads.com/how-to-connect/, free plan | hello@fabloads.com | submitted (free review within 2 weeks) | 2026-12-30 | submissions/screenshots/mcpservers-org.png |
 | 13 | MCP.Directory | mcp.directory/submit | repo github.com/Fablo-Ads/fablo-marketplace, one-line description | hello@fabloads.com | submitted ("Server submitted for review!", publish within 24h) | 2026-12-30 | API answer {"ok":true} |
 | 14 | awesome-remote-mcp-servers | https://github.com/punkpeye/awesome-remote-mcp-servers/pull/10915 | one line | yaronbeen | submitted (PR open; CI labels endpoint-ok, has-connector; backlink https://fabloads.com/how-to-connect/ live via Fablo PR #184). Repo starred (required). Waits for maintainer merge | 2026-12-30 | entry under Marketing: Fablo, `https://fabloads.com/mcp`, OAuth, Glama badge com.fabloads/fabloads |
 | 15 | Docker MCP Registry | github.com/docker/mcp-registry (PR) | servers/fablo/server.yaml (prepared) | yaronbeen | blocked: repo archived on 2026-12-16 (read-only), PR refused | 2026-12-30 | |
+| 16 | LLMS.txt Hub | github.com/thedaviddias/llms-txt-hub | llms.txt + llms-full.txt | yaronbeen | submitted | 2026-12-30 | https://github.com/thedaviddias/llms-txt-hub/pull/4150 |
+| 17 | Awesome Remote MCP Servers (jaw9c) | github.com/jaw9c/awesome-remote-mcp-servers | remote MCP, OAuth, custom connector | yaronbeen | submitted | 2026-12-30 | https://github.com/jaw9c/awesome-remote-mcp-servers/pull/5447 |
+| 18 | Awesome MCP Servers (Sagargupta16) | github.com/Sagargupta16/awesome-mcp-servers | hosted server under Marketing & Analytics | yaronbeen | submitted, manual review | 2026-12-30 | https://github.com/Sagargupta16/awesome-mcp-servers/pull/2337 |
+| 19 | Awesome Agent-Native Services | github.com/haoruilee/awesome-agent-native-services | Tool Access & Integration proposal | yaronbeen | eligibility review requested, not an inclusion PR | 2026-12-30 | https://github.com/haoruilee/awesome-agent-native-services/issues/659 |
+| 20 | Grok Build | github.com/xai-org/plugin-marketplace | remote plugin, pinned official source | yaronbeen | index generated and validated locally; not submitted | 2026-12-30 | https://github.com/xai-org/plugin-marketplace |
+| 21 | Perplexity | https://pplx.ai/connector-form-submission | connector proposal | publisher | not submitted: company details and attestation required | 2026-12-30 | |
 
 ## Priority (Yaron, 2026-12-30)
 
-1. Claude directory (#3 plugin, #4 connector) and ChatGPT (#5) first. Only Postiz and Adspirer are in both the Claude and the ChatGPT stores, and they get the strongest results.
-2. Then the free ones: Glama (#7, now live; claim it) and Smithery (#8).
-3. The rest after that.
+1. OpenAI publisher verification; Claude requires a separate eligibility review.
+2. Glama endpoint claim and connector health.
+3. Check open submissions before sending anything new.
 
 One-command installer for Claude Code, Cursor, Codex and Antigravity: `installer/` (`npx -y @fabloads/mcp install`), drafted, not on npm yet (needs a person with npm access, see installer/README.md).
 
 ## Notes (2026-12-30)
 
-- Chrome on the laptop is signed in to Claude, Google and the ad platforms, but NOT to github.com, glama.ai, smithery.ai, cursor.com or platform.openai.com.
-- The OpenCode Playwright bridge (Chrome extension) detaches whenever a tab reaches a sign-in/OAuth page (github.com/login, claude.ai connector OAuth, glama.ai/sign-in), so sign-ins must be done by a human once; after that the bridge can fill the forms.
+- Keep sign-in details, identity checks and private reviewer access out of this public repository.
 - GitHub app approvals: only 'Only select repositories' → Fablo-Ads/fablo-marketplace (owner rule).
 
 ## Listing copy (identical everywhere, truthful)
