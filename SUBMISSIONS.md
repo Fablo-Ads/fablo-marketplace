@@ -22,9 +22,18 @@ One row per directory. Status: `todo`, `submitted`, `in review`, `live`, `blocke
 | 16 | LLMS.txt Hub | github.com/thedaviddias/llms-txt-hub | llms.txt + llms-full.txt | yaronbeen | submitted (PR open as of 2026-12-31) | 2026-12-30 | https://github.com/thedaviddias/llms-txt-hub/pull/4150 |
 | 17 | Awesome Remote MCP Servers (jaw9c) | github.com/jaw9c/awesome-remote-mcp-servers | remote MCP, OAuth, custom connector | yaronbeen | submitted (PR open as of 2026-12-31) | 2026-12-30 | https://github.com/jaw9c/awesome-remote-mcp-servers/pull/5447 |
 | 18 | Awesome MCP Servers (Sagargupta16) | github.com/Sagargupta16/awesome-mcp-servers | hosted server under Marketing & Analytics | yaronbeen | live: PR #2337 merged 2026-12-30 17:46 UTC; README lists Fablo under Marketing & Analytics (Remote), linking https://fabloads.com/developers.md | 2026-12-31 | https://github.com/Sagargupta16/awesome-mcp-servers#marketing--analytics |
-| 19 | Awesome Agent-Native Services | github.com/haoruilee/awesome-agent-native-services | Tool Access & Integration proposal | yaronbeen | eligibility review requested, not an inclusion PR | 2026-12-30 | https://github.com/haoruilee/awesome-agent-native-services/issues/659 |
+| 19 | Awesome Agent-Native Services | https://github.com/haoruilee/awesome-agent-native-services/pull/671 | Tool Access & Integration | yaronbeen | live, inclusion PR merged | 2026-12-31 | https://theagentnative.com/services/fablo/ |
 | 20 | Grok Build | github.com/xai-org/plugin-marketplace | remote plugin, pinned official source | yaronbeen | index generated and validated locally; not submitted | 2026-12-30 | https://github.com/xai-org/plugin-marketplace |
 | 21 | Perplexity | https://pplx.ai/connector-form-submission | connector proposal | publisher | not submitted: company details and attestation required | 2026-12-30 | |
+| 22 | Botdirectory.ai | https://github.com/elie222/botdirectory.ai | Buyer Question to Shot List prompt | yaronbeen | submitted for review, no official share link claimed | 2026-12-31 | https://github.com/elie222/botdirectory.ai/pull/629 |
+| 23 | Awesome Grok Bot | https://github.com/RongleCat/awesome-grok-bot | Tutorial in EN, ZH, JA catalog | yaronbeen | submitted for review | 2026-12-31 | https://github.com/RongleCat/awesome-grok-bot/pull/57 |
+| 24 | Awesome Grokbot Playbooks | https://github.com/sit-in/awesome-grokbot-playbooks | Community tutorial | yaronbeen | submitted for review | 2026-12-31 | https://github.com/sit-in/awesome-grokbot-playbooks/pull/33 |
+| 25 | Awesome OpenClaw | https://github.com/Anil-matcha/awesome-openclaw | MCP recovery tutorial | yaronbeen | submitted for review | 2026-12-31 | https://github.com/Anil-matcha/awesome-openclaw/pull/12 |
+| 26 | Awesome Muse Connectors | https://github.com/Anil-matcha/awesome-muse-connectors | Ad Opening Review workflow template, not a connector | yaronbeen | submitted for review | 2026-12-31 | https://github.com/Anil-matcha/awesome-muse-connectors/pull/16 |
+| 27 | Grok Bot | https://grok.com/marketplace/submit-a-plugin | Hosted MCP | publisher | not submitted: in-app testing and publisher terms required | 2026-12-31 | [Setup](https://fabloads.com/blog/grok-bot-video-ads/) |
+| 28 | ClawHub | https://clawhub.ai/skills/publish | Fablo Product Ad | publisher | CLI dry run only, not published | 2026-12-31 | [Source](openclaw/fablo-product-ad/SKILL.md) |
+| 29 | Muse Connector Platform | https://platform.muse.ai/ | Existing cut retrieval proposal | publisher | not submitted: scoped permissions, business verification and reviewer test required | 2026-12-31 | [Guidelines](https://platform.muse.ai/docs) |
+| 30 | Instinct | https://platform.instinct.com/ | Developer portal | publisher | sign-in required to check eligibility; no public listing claimed | 2026-12-31 | |
 
 ## Priority (Yaron, 2026-12-30)
 
