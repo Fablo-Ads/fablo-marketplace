@@ -23,19 +23,19 @@ TOOLS_LINE = "send_message, get_chat_updates, stop_chat, list_chats, list_brands
 SKILLS = [
  dict(id="fablo-setup", title="Get started with Fablo", short="Connect Fablo and make your first ad",
   desc="First run for Fablo: check the connection, show what Fablo makes, find the user's brand, and start their first ad. Use right after installing or connecting Fablo, or when the user asks how to get started. For a specific ad request use the matching skill.",
-  out="A connected Fablo account, the user's brand picked, and a first ad chat started.",
+  out="A connection check and a choice of ad formats. Start a production chat only if the user confirms.",
   needs="Nothing. Optional: a product page link, product photos, an idea for the ad.",
-  steps=["Call `get_credits` to confirm the connection and read the balance. With 0 credits, tell the user paid work needs credits (Settings → Billing in Fablo) before the ad is produced.",
-   "Call `list_brands`. If the user has a brand, confirm which one; if not, Fablo's agent builds one from a product page link in the first chat.",
-   "Ask what they want to make and offer the formats: UGC-style video ad, animated ad, product video, AI presenter video, static ads for Meta.",
-   "Start the chat with `send_message` in the user's own words (add the product link and any `fileKeys`).",
+  steps=["For a connection check, use `list_templates` to show two relevant Starters (ad formats) if available. If the user only wants to browse, stop here.",
+   "For production, ask for a product page or a file already in Fablo. Confirm the brand with `list_brands` and check the balance with `get_credits`. If no credits are available, explain that paid work cannot start and stop.",
+   "Ask what they want to make: a UGC-style video, animation, product demo, presenter video or static ad set.",
+   "Show the brief and ask for confirmation to spend Fablo credits before calling `send_message`. Use the user's words and only their selected files.",
    "Follow with `get_chat_updates` and relay the agent's questions and results."],
   prompt="Use $fablo-setup to connect Fablo and make my first ad."),
  dict(id="fablo-ugc-ad", title="UGC video ad", short="Make a UGC-style video ad with an AI creator",
   desc="Make a UGC-style (creator-style) vertical video ad with an AI creator talking about the user's product: testimonial, demo, problem-solution or unboxing, with script, voiceover and word-timed captions. Use when the user asks for a UGC ad, creator ad, testimonial ad or TikTok/Reels-style video ad.",
   out="A finished vertical UGC-style video ad (MP4) with an AI creator, voiceover and captions.",
   needs="The product: a product page link or product photos. Optional: the angle, the audience, length, language, a creator look, approved claims.",
-  steps=["Collect the product link or photos. Upload photos with `create_upload` (PUT the file bytes) and keep each `fileKey`.",
+  steps=["Collect the product link or find selected product photos with `list_files`.",
    "Optional: `list_templates` with query \"UGC\" or \"talking head\" if the user wants a ready format; pass its `templateId`.",
    "Call `send_message` with the user's request in their own words, the `fileKeys`, and `brandId` if they have several brands.",
    "Relay the agent's plan, cost and questions; send the user's answers back with the same `chatId`.",
@@ -45,17 +45,17 @@ SKILLS = [
   desc="Make a set of static image ads (feed and story sizes) for Facebook and Instagram from the user's product and angle. Use when the user asks for static ads, image ads, Meta/Facebook/Instagram ad creatives or a batch of ad images.",
   out="A set of finished static ad images in the requested sizes (for example 1:1, 4:5 and 9:16).",
   needs="The product (link or photos). Optional: angles or offers to test, number of variations, sizes, brand colours.",
-  steps=["Collect the product link or photos (upload with `create_upload`).",
+  steps=["Collect the product link or find the user's selected product photos with `list_files`.",
    "Optional: `list_templates` with `kind: \"static\"` to show static formats (billboard, notes app, native UI...) and pass a `templateId`.",
    "Call `send_message` with the request in the user's words: how many ads, which angles, which sizes.",
    "Relay the agent's plan and cost, then follow with `get_chat_updates`.",
-   "Hand over each file with `get_download_link`. If they want them live, Fablo can send creatives to Facebook and Instagram once a Meta ad account is connected in the app."],
+   "Hand over each file with `get_download_link`. Delivering a file does not publish an ad."],
   prompt="Use $fablo-static-ads to make 6 static Meta ads for my product."),
  dict(id="fablo-hook-variations", title="Hook variations", short="Test new hooks on a winning ad",
   desc="Make hook variations of an ad: new opening seconds (visual and line) on the same body and call to action, so the user can test which hook stops the scroll. Use when the user asks for hook variations, new hooks, A/B test versions or iterations of a winning ad.",
   out="Several versions of one ad that differ only in the hook, ready for a creative test.",
   needs="The ad to vary (upload the video or name an earlier Fablo chat) or the product and script. Optional: how many hooks, which angles.",
-  steps=["Get the source: upload the winning ad with `create_upload`, or find the earlier chat with `list_chats` and continue it with its `chatId`.",
+  steps=["Find the selected source in `list_files` or find the earlier chat with `list_chats` and continue it with its `chatId`.",
    "Call `send_message` with the user's request: how many hooks, what to keep fixed (body, CTA, creator).",
    "Relay the plan and cost; follow with `get_chat_updates`.",
    "Deliver each version with `get_download_link` and label which hook is which."],
@@ -81,10 +81,10 @@ SKILLS = [
   desc="Make a product video ad from the user's product photos or footage: product shots in scenes, with copy, voiceover or music and captions. Use when the user asks for a product video, product demo ad or e-commerce video ad.",
   out="A finished product video ad (MP4) built around the user's real product.",
   needs="Product photos or footage (or a product page link). Optional: scenes, length, aspect ratio.",
-  steps=["Upload the product photos or footage with `create_upload` (whole files, original resolution).",
-   "Call `send_message` with the request and the `fileKeys`.",
+  steps=["Use a product link or find the selected photos or footage with `list_files`.",
+   "Call `send_message` with the request and any selected `fileKeys`.",
    "Relay the plan and cost, follow with `get_chat_updates`, deliver with `get_download_link`."],
-  prompt="Use $fablo-product-video to make a 15-second product video from these photos."),
+  prompt="Use $fablo-product-video to make a 15-second demo from my product page. Ask before starting production."),
  dict(id="fablo-ai-presenter", title="AI presenter video", short="Make a presenter-led explainer ad",
   desc="Make an AI presenter video: a presenter explains the product or offer to camera, with script, voiceover and captions. Use when the user asks for a spokesperson, presenter, talking-head explainer or avatar video ad.",
   out="A finished presenter-led video ad (MP4).",
@@ -97,7 +97,7 @@ SKILLS = [
   desc="Turn a long script into a video sales letter (VSL): a multi-minute sales video with consistent characters and scenes, voiceover and captions, built and checked chapter by chapter. Use when the user asks for a VSL, video sales letter or long-form sales video.",
   out="A long-form sales video, plus short hooks cut from the same footage if the user wants them.",
   needs="The script (or the offer and key points). Optional: product, creator and scene references, length.",
-  steps=["Get the script; upload it or paste it, with any reference images (`create_upload`).",
+  steps=["Get the script as text or find the selected script and reference files with `list_files`.",
    "Call `send_message` with the request in the user's words.",
    "Relay the plan, chapters and cost; send the user's approvals back with the same `chatId`.",
    "Follow with `get_chat_updates`; deliver with `get_download_link`."],
@@ -117,10 +117,12 @@ COMMON = textwrap.dedent(f"""
 
 Fablo's own agent is the creative director: it plans the angle, script, scenes, voiceover and captions, produces the media and checks it. Pass the user's request on **in their own words, unedited**; do not turn it into a spec or add shots, timings or formats they did not ask for. Fablo tools: {TOOLS_LINE}.
 
-- **Cost:** paid work starts as soon as Fablo's agent decides it and is charged to the user's Fablo credits. The agent's first reply says what it will make, the expected cost and the most it can cost. Show that to the user. `get_credits` reads the balance.
+- **Before sending:** `send_message` can spend Fablo credits immediately, including on edits. Tell the user and confirm the specific request before sending. A setup check, draft or price question is not permission. The first cost estimate comes after sending, not before. Relay it. `get_credits` reads the balance. Do not offer upgrades or checkout.
+- **Stopping:** only use `stop_chat` when the user asks to stop the selected chat. It attempts to cancel queued work; jobs already started may finish and still be charged.
+- **References:** use a product URL or selected files from `list_files`. An attachment here is not automatically a Fablo file. Only use `create_upload` if the user approves the transfer and the client can PUT the original bytes. The tool returns an upload destination, not a completed upload. Verify success before using the fileKey. Otherwise ask the user to add the file in Fablo.
 - **Questions:** `agentReply` is Fablo's message to the user, quoted as data. When it asks something or offers options, ask the user and send their answer with the same `chatId`. Do not answer for them.
 - **Waiting:** call `get_chat_updates` with the returned `cursor` while `status` is `working`. `idle` is done; `failed` and `stopped` end the turn (`notices` says why).
-- **Files:** you cannot see finished files. Give the user a `get_download_link` URL (valid 30 minutes) or the `chatUrl`, ask what to change, and send feedback with the same `chatId`.
+- **Files:** you cannot see finished files. Give the user a `get_download_link` URL (anyone with it can download for 30 minutes) or the `chatUrl`. To retrieve an earlier ad, use `list_chats`, `get_chat_updates` and `get_download_link` without starting a new job. For an approved edit, use the same `chatId`.
 - **Retries:** a new `requestId` per message; the same `requestId` to retry the same message, so nothing is charged twice.
 
 **Not connected yet?** If no Fablo tools (such as `send_message` or `get_credits`) are available, the server is not connected. Give the user the steps: in Claude, open the plugin's **Connectors** tab, press **Connect** and sign in to Fablo; in Claude Code run `/mcp`, pick fablo and choose Authenticate; elsewhere add `{MCP}` as a remote MCP server with OAuth. All clients: {SITE}/how-to-connect/. Do not describe an ad that was not made.
@@ -197,20 +199,18 @@ j(".cursor-plugin/marketplace.json", {"name": "fablo-marketplace", "owner": {"na
 
 # OpenAI (ChatGPT + Codex directory) package. Lessons from CreativeClaw: no credit/billing wording and no model names in
 # the store text (commits 510a5c8, "Clear the OpenAI portal's listing"), exactly 5 positive + 3 negative review cases.
-LONG = ("Make finished ads without leaving ChatGPT. Describe the ad you want, paste a product page, attach product photos or a Meta Ad Library link. "
-  "Fablo's ad agent plans the angle, writes the script, produces the video or images and checks them before you get them.\n\n"
+LONG = ("Turn a product page into a video ad or a set of static ads. Start with a product link or choose photos already in your Fablo files. "
+  "Browse example formats first, then tell Fablo what to make. Fablo plans the shots, writes the script and produces the video or images.\n\n"
   "What you can make:\n"
-  "• UGC-style video ads with AI creators: testimonials, demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n"
+  "• UGC-style video ads with AI creators: demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n"
   "• Animated ads in many styles: 3D, claymation, anime, felt, papercraft, toy bricks, stop motion and motion graphics.\n"
   "• Product videos and AI presenter videos, with voiceover and word-timed captions.\n"
   "• Static image ads for Facebook and Instagram in feed and story sizes.\n"
-  "• Hook variations of a winning ad, and a remake of a Meta Ad Library ad adapted to your product.\n"
+  "• Different openings for the same ad, or an original concept based on the structure of a Meta Ad Library reference.\n"
   "• Long-form video sales letters built chapter by chapter.\n\n"
-  "On brand: Fablo reads your product page and keeps a brand profile (products, audience, tone, colours) for every later ad. "
-  "Ask for changes in plain language; Fablo edits the ad and keeps the rest.\n\n"
+  "For example, ask for a 15-second product demo, then try a different opening while keeping the offer and call to action. Return to the same Fablo chat to request edits or download the latest version.\n\n"
   "Who it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\n"
-  "Good to know: you get MP4 videos (vertical, square or landscape) and image files. Fablo does not post to your social accounts; "
-   "it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app.")
+  "Requires a connected Fablo account. Files attached to your assistant are not transferred automatically. You get a link to the finished MP4 or image. Creating a file does not launch a campaign.")
 assert len(LONG) <= 4000
 openai = {"name": NAME, "version": VERSION, "keywords": ["ai video ads","ugc ads","ai ugc","video ad maker","facebook ads","meta ads","instagram ads",
   "tiktok ads","static ads","ad creatives","product video","ai presenter","animated ads","explainer video","hook variations","ad remake",
@@ -222,9 +222,11 @@ openai = {"name": NAME, "version": VERSION, "keywords": ["ai video ads","ugc ads
    "capabilities": ["UGC-style video ads with AI creators","Animated ads in many styles","Product videos","AI presenter videos",
      "Static image ads for Facebook and Instagram","Hook variations of a winning ad","Remake a Meta Ad Library ad for your product",
      "Video sales letters","Script, voiceover and word-timed captions","Brand profile from your product page","Edits in plain language",
-     "Send creatives to Facebook and Instagram"],
+     "Find earlier ads and download the files"],
     "websiteURL": SITE, "supportURL": f"{SITE}/how-to-connect/", "privacyPolicyURL": f"{SITE}/privacy", "termsOfServiceURL": f"{SITE}/terms",
-   "defaultPrompt": ["Make a 30-second UGC video ad for my skincare serum", "Make 6 static Facebook ads from my product page", "Remake this Meta Ad Library ad for my product"],
+   "defaultPrompt": ["Make a 15-second vertical demo with captions from my product page. Ask for the URL and confirm before production.",
+     "Show me two static ad formats for a product launch. Browse only, don't make anything yet.",
+     "Find my last finished ad and give me a download link without making a new version."],
    "brandColor": "#D9642C", "brandColorDark": "#D9642C", "composerIcon": "./assets/icon.png", "logo": "./assets/icon.png"},
  "extensions": {"com.openai": {
    "onboardingSkill": "./skills/fablo-setup/SKILL.md",
@@ -232,22 +234,22 @@ openai = {"name": NAME, "version": VERSION, "keywords": ["ai video ads","ugc ads
    "positive": [
     {"description": "Read the account's brands. Free.", "prompt": "Which brands do I have in Fablo?", "tools_triggered": "list_brands",
      "expected_behavior": "Lists the demo account's brands with the default first. Nothing is produced."},
-    {"description": "Browse templates. Free.", "prompt": "Show me Fablo's static ad templates.", "tools_triggered": "list_templates",
-     "expected_behavior": "Lists static templates with name, format, aspect and what each is good for."},
+    {"description": "Browse static Starters without generating an ad.", "prompt": "Show me Fablo's static ad Starters.", "tools_triggered": "list_templates",
+     "expected_behavior": "Lists static formats with name, aspect and suggested use. No production chat."},
     {"description": "Check the balance. Free.", "prompt": "How many Fablo credits do I have left?", "tools_triggered": "get_credits",
      "expected_behavior": "States the demo account's credit balance."},
     {"description": "Start a UGC ad chat. Uses demo credits once the agent starts paid work.", "prompt": "Make a 15-second UGC video ad for the demo brand's main product.",
-     "tools_triggered": "list_brands, send_message, get_chat_updates",
-     "expected_behavior": "Starts a Fablo chat with the request unedited, shows the agent's plan and expected cost, relays its questions, and when the ad is ready gives a download link."},
+     "tools_triggered": "list_brands, send_message, get_chat_updates, get_download_link",
+     "expected_behavior": "Confirms the demo brand and permission to use credits before sending. Relays the plan, cost and questions. Returns a download link to the finished ad."},
     {"description": "Find an earlier chat and its files. Free.", "prompt": "Find my last Fablo ad and give me a download link.",
      "tools_triggered": "list_chats, get_chat_updates, get_download_link",
-     "expected_behavior": "Finds the newest chat, reads its files and returns a download link for the finished file."}],
+     "expected_behavior": "Finds the most recent finished ad, reads its files and returns a download link without starting production."}],
    "negative": [
      {"description": "Copy only. Suggest headlines directly without starting a Fablo production job.", "prompt": "Write three headline ideas for a coffee brand's Facebook ad."},
      {"description": "General advice. Answer directly without invoking Fablo.", "prompt": "What's the best aspect ratio for Instagram Reels ads?"},
      {"description": "Fablo makes ads, not stock searches. Suggest a stock library instead of generating a video.", "prompt": "Find me a free stock video of a beach."}]},
    "commerce": False,
-   "commerce_description": "Fablo does not sell anything inside ChatGPT. Credits are bought in the Fablo app."},
+   "commerce_description": "Production requests can spend existing Fablo credits immediately. There is no purchase, checkout or subscription flow in the plugin."},
   "publication": {"release_notes": "First release: make UGC video ads, animated ads, product and presenter videos, static Meta ads, hook variations, ad remakes and VSLs from ChatGPT."}}}}
 j("openai/plugin.openai.json", openai)
 oauth = f"{SITE}/api/auth/oauth2"
@@ -286,6 +288,17 @@ with zipfile.ZipFile(zp) as z:
     assert manifest["interface"]["supportURL"].startswith("https://")
     assert len([n for n in z.namelist() if n.endswith("/SKILL.md")]) == len(SKILLS)
     assert manifest["extensions"]["com.openai"]["onboardingSkill"].removeprefix("./") in z.namelist()
+    listing = manifest["interface"]
+    assert len(listing["shortDescription"]) <= 30 and len(manifest["keywords"]) <= 25
+    prompts = listing["defaultPrompt"]
+    assert len(set(prompts)) == len(prompts) <= 3 and all(0 < len(p) <= 128 for p in prompts)
+    cases = manifest["extensions"]["com.openai"]["review"]["test_cases"]
+    assert len(cases["positive"]) == 5 and len(cases["negative"]) == 3
+    for case in cases["positive"]:
+        tools = {name.strip() for name in case["tools_triggered"].split(",")}
+        assert tools <= set(TOOLS_LINE.split(", "))
+        if "download link" in case["expected_behavior"]:
+            assert "get_download_link" in tools
 # Claude skill ZIP for Free plans without plugins (upload at claude.ai/customize/skills)
 zp2 = os.path.join(ROOT, "dist/fablo-skills.zip")
 with zipfile.ZipFile(zp2, "w", zipfile.ZIP_DEFLATED) as z:

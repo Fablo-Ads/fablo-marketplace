@@ -39,7 +39,7 @@
   "interface": {
     "displayName": "Fablo",
     "shortDescription": "AI video ads, UGC & static ads",
-    "longDescription": "Make finished ads without leaving ChatGPT. Describe the ad you want, paste a product page, attach product photos or a Meta Ad Library link. Fablo's ad agent plans the angle, writes the script, produces the video or images and checks them before you get them.\n\nWhat you can make:\n• UGC-style video ads with AI creators: testimonials, demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n• Animated ads in many styles: 3D, claymation, anime, felt, papercraft, toy bricks, stop motion and motion graphics.\n• Product videos and AI presenter videos, with voiceover and word-timed captions.\n• Static image ads for Facebook and Instagram in feed and story sizes.\n• Hook variations of a winning ad, and a remake of a Meta Ad Library ad adapted to your product.\n• Long-form video sales letters built chapter by chapter.\n\nOn brand: Fablo reads your product page and keeps a brand profile (products, audience, tone, colours) for every later ad. Ask for changes in plain language; Fablo edits the ad and keeps the rest.\n\nWho it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\nGood to know: you get MP4 videos (vertical, square or landscape) and image files. Fablo does not post to your social accounts; it can send creatives to Facebook and Instagram once you connect a Meta ad account in the Fablo app.",
+    "longDescription": "Turn a product page into a video ad or a set of static ads. Start with a product link or choose photos already in your Fablo files. Browse example formats first, then tell Fablo what to make. Fablo plans the shots, writes the script and produces the video or images.\n\nWhat you can make:\n• UGC-style video ads with AI creators: demos, problem-solution and unboxing ads for TikTok, Reels and Shorts.\n• Animated ads in many styles: 3D, claymation, anime, felt, papercraft, toy bricks, stop motion and motion graphics.\n• Product videos and AI presenter videos, with voiceover and word-timed captions.\n• Static image ads for Facebook and Instagram in feed and story sizes.\n• Different openings for the same ad, or an original concept based on the structure of a Meta Ad Library reference.\n• Long-form video sales letters built chapter by chapter.\n\nFor example, ask for a 15-second product demo, then try a different opening while keeping the offer and call to action. Return to the same Fablo chat to request edits or download the latest version.\n\nWho it's for: DTC brands, agencies and performance marketers who ship ads every week.\n\nRequires a connected Fablo account. Files attached to your assistant are not transferred automatically. You get a link to the finished MP4 or image. Creating a file does not launch a campaign.",
     "developerName": "Fablo",
     "category": "Creativity",
     "capabilities": [
@@ -54,16 +54,16 @@
       "Script, voiceover and word-timed captions",
       "Brand profile from your product page",
       "Edits in plain language",
-      "Send creatives to Facebook and Instagram"
+      "Find earlier ads and download the files"
     ],
     "websiteURL": "https://fabloads.com",
     "supportURL": "https://fabloads.com/how-to-connect/",
     "privacyPolicyURL": "https://fabloads.com/privacy",
     "termsOfServiceURL": "https://fabloads.com/terms",
     "defaultPrompt": [
-      "Make a 30-second UGC video ad for my skincare serum",
-      "Make 6 static Facebook ads from my product page",
-      "Remake this Meta Ad Library ad for my product"
+      "Make a 15-second vertical demo with captions from my product page. Ask for the URL and confirm before production.",
+      "Show me two static ad formats for a product launch. Browse only, don't make anything yet.",
+      "Find my last finished ad and give me a download link without making a new version."
     ],
     "brandColor": "#D9642C",
     "brandColorDark": "#D9642C",
@@ -83,10 +83,10 @@
               "expected_behavior": "Lists the demo account's brands with the default first. Nothing is produced."
             },
             {
-              "description": "Browse templates. Free.",
-              "prompt": "Show me Fablo's static ad templates.",
+              "description": "Browse static Starters without generating an ad.",
+              "prompt": "Show me Fablo's static ad Starters.",
               "tools_triggered": "list_templates",
-              "expected_behavior": "Lists static templates with name, format, aspect and what each is good for."
+              "expected_behavior": "Lists static formats with name, aspect and suggested use. No production chat."
             },
             {
               "description": "Check the balance. Free.",
@@ -97,14 +97,14 @@
             {
               "description": "Start a UGC ad chat. Uses demo credits once the agent starts paid work.",
               "prompt": "Make a 15-second UGC video ad for the demo brand's main product.",
-              "tools_triggered": "list_brands, send_message, get_chat_updates",
-              "expected_behavior": "Starts a Fablo chat with the request unedited, shows the agent's plan and expected cost, relays its questions, and when the ad is ready gives a download link."
+              "tools_triggered": "list_brands, send_message, get_chat_updates, get_download_link",
+              "expected_behavior": "Confirms the demo brand and permission to use credits before sending. Relays the plan, cost and questions. Returns a download link to the finished ad."
             },
             {
               "description": "Find an earlier chat and its files. Free.",
               "prompt": "Find my last Fablo ad and give me a download link.",
               "tools_triggered": "list_chats, get_chat_updates, get_download_link",
-              "expected_behavior": "Finds the newest chat, reads its files and returns a download link for the finished file."
+              "expected_behavior": "Finds the most recent finished ad, reads its files and returns a download link without starting production."
             }
           ],
           "negative": [
@@ -123,7 +123,7 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Fablo does not sell anything inside ChatGPT. Credits are bought in the Fablo app."
+        "commerce_description": "Production requests can spend existing Fablo credits immediately. There is no purchase, checkout or subscription flow in the plugin."
       },
       "publication": {
         "release_notes": "First release: make UGC video ads, animated ads, product and presenter videos, static Meta ads, hook variations, ad remakes and VSLs from ChatGPT."

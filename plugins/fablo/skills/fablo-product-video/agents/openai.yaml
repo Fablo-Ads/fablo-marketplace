@@ -1,7 +1,7 @@
 interface:
   display_name: "Fablo — Product video"
   short_description: "Make a product video ad from product photos"
-  default_prompt: "Use $fablo-product-video to make a 15-second product video from these photos."
+  default_prompt: "Use $fablo-product-video to make a 15-second demo from my product page. Ask before starting production."
 dependencies:
   tools:
     - type: "mcp"
