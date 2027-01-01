@@ -47,29 +47,29 @@ Submit new → **MCP connector** → Add custom connector → `https://fabloads.
 platform.openai.com/plugins → Upload `dist/fablo-openai-1.0.0.zip` (build: `python3 scripts/build.py`). Use the [Codex ZIP layout](https://developers.openai.com/plugins/deploy/submission#complete-metadata-examples): `.codex-plugin/plugin.json`, `.mcp.json` with OAuth DCR, `assets/` and `skills/`. Verify the domain as directed in the portal, connect the MCP and review the scan. Use a **dedicated reviewer demo account** (sample data only, password login without MFA, limited credits, one brand); enter credentials only in Review details. Run the cases before submission and include an accessible video walkthrough URL.
 - Display name: Fablo · Subtitle: AI video ads, UGC & static ads · Category: Creativity
 - Long description: `interface.longDescription` in `openai/plugin.openai.json`.
-- Starter prompts: Make a 30-second UGC video ad for my skincare serum | Make 6 static Facebook ads from my product page | Remake this Meta Ad Library ad for my product
+- Starter prompts: `interface.defaultPrompt` in `openai/plugin.openai.json` (product page to demo, browse only, retrieve an existing ad).
 - Positive test cases (exactly 5):
 
 1. **Read the account's brands. Free.**
    - Prompt: `Which brands do I have in Fablo?`
    - Tools: list_brands
    - Expected: Lists the demo account's brands with the default first. Nothing is produced.
-2. **Browse templates. Free.**
-   - Prompt: `Show me Fablo's static ad templates.`
+2. **Browse static Starters without generating an ad.**
+   - Prompt: `Show me Fablo's static ad Starters.`
    - Tools: list_templates
-   - Expected: Lists static templates with name, format, aspect and what each is good for.
+   - Expected: Lists static formats with name, aspect and suggested use. No production chat.
 3. **Check the balance. Free.**
    - Prompt: `How many Fablo credits do I have left?`
    - Tools: get_credits
    - Expected: States the demo account's credit balance.
 4. **Start a UGC ad chat. Uses demo credits once the agent starts paid work.**
    - Prompt: `Make a 15-second UGC video ad for the demo brand's main product.`
-   - Tools: list_brands, send_message, get_chat_updates
-   - Expected: Starts a Fablo chat with the request unedited, shows the agent's plan and expected cost, relays its questions, and when the ad is ready gives a download link.
+   - Tools: list_brands, send_message, get_chat_updates, get_download_link
+   - Expected: Confirms the demo brand and permission to use credits before sending. Relays the plan, cost and questions. Returns a download link to the finished ad.
 5. **Find an earlier chat and its files. Free.**
    - Prompt: `Find my last Fablo ad and give me a download link.`
    - Tools: list_chats, get_chat_updates, get_download_link
-   - Expected: Finds the newest chat, reads its files and returns a download link for the finished file.
+   - Expected: Finds the most recent finished ad, reads its files and returns a download link without starting production.
 
 - Negative test cases (exactly 3):
 
@@ -80,7 +80,7 @@ platform.openai.com/plugins → Upload `dist/fablo-openai-1.0.0.zip` (build: `py
 3. **Stock search; Fablo makes new ads, it does not search stock libraries.**
    - Prompt: `Find me a free stock video of a beach.`
 
-- Commerce: no (credits are bought in the Fablo app).
+- Commerce: no checkout. Production requests can immediately use existing Fablo credits. Verify these cases on each intended client before submitting. The confirmation request in the skills is not a server-side spending limit.
 
 ## 4. Cursor marketplace
 
